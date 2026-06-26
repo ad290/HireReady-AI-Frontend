@@ -1,0 +1,142 @@
+$bg-bar: #161b22;
+$border: #2a3348;
+$text: #e6edf3;
+$text-muted: #7d8590;
+$accent: #ff2d78;
+$bg-dropdown: #1c2230;
+$font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+.app-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1.25rem;
+    background: $bg-bar;
+    border-bottom: 1px solid $border;
+    font-family: $font;
+
+    &__brand {
+        font-size: 1rem;
+        font-weight: 600;
+        color: $text;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+
+        &:hover {
+            color: $accent;
+        }
+    }
+
+    &__account {
+        position: relative;
+    }
+
+    &__trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 0.75rem;
+        border: 1px solid $border;
+        border-radius: 0.5rem;
+        background: transparent;
+        color: $text;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: inherit;
+
+        &:hover,
+        &[aria-expanded='true'] {
+            border-color: lighten($border, 8%);
+            background: rgba(255, 255, 255, 0.04);
+        }
+    }
+
+    &__chevron {
+        display: inline-flex;
+        transition: transform 0.15s ease;
+
+        &--open {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__dropdown {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 0.35rem);
+        min-width: 240px;
+        padding: 0.75rem;
+        background: $bg-dropdown;
+        border: 1px solid $border;
+        border-radius: 0.6rem;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    &__dropdown-title {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: $text-muted;
+        margin-bottom: 0.65rem;
+    }
+
+    &__field {
+        margin-bottom: 0.6rem;
+
+        &:last-of-type {
+            margin-bottom: 0.75rem;
+        }
+    }
+
+    &__label {
+        display: block;
+        font-size: 0.7rem;
+        color: $text-muted;
+        margin-bottom: 0.15rem;
+    }
+
+    &__value {
+        font-size: 0.875rem;
+        color: $text;
+        word-break: break-word;
+    }
+
+    &__logout {
+        width: 100%;
+        margin-top: 0.25rem;
+        padding: 0.5rem 0.65rem;
+        border: none;
+        border-radius: 0.45rem;
+        background: rgba(255, 45, 120, 0.15);
+        color: $accent;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: inherit;
+
+        &:hover:not(:disabled) {
+            background: rgba(255, 45, 120, 0.28);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-shell__main {
+    flex: 1;
+}

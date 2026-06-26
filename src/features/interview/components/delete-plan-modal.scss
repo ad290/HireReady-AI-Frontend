@@ -1,0 +1,110 @@
+$bg-card:        #161b22;
+$border-color:   #2a3348;
+$text-primary:   #e6edf3;
+$text-muted:     #7d8590;
+$danger:         #f85149;
+
+.delete-plan-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        border: none;
+        background: rgba(0, 0, 0, 0.65);
+        cursor: pointer;
+        padding: 0;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__dialog {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        padding: 1.5rem;
+        background: $bg-card;
+        border: 1px solid $border-color;
+        border-radius: 0.75rem;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+        animation: delete-plan-modal-in 0.2s ease-out;
+
+        h2 {
+            margin: 0 0 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: $text-primary;
+        }
+
+        p {
+            margin: 0 0 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: $text-muted;
+
+            strong {
+                color: $text-primary;
+                font-weight: 600;
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.65rem;
+    }
+
+    &__btn {
+        padding: 0.55rem 1rem;
+        border-radius: 0.45rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s, background-color 0.2s;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        &--cancel {
+            border: 1px solid $border-color;
+            background: transparent;
+            color: $text-primary;
+
+            &:hover:not(:disabled) {
+                background: rgba($text-primary, 0.06);
+            }
+        }
+
+        &--confirm {
+            border: none;
+            background: $danger;
+            color: #fff;
+
+            &:hover:not(:disabled) {
+                filter: brightness(1.08);
+            }
+        }
+    }
+}
+
+@keyframes delete-plan-modal-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}

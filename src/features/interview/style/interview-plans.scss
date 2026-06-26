@@ -1,0 +1,188 @@
+$bg-page:        #0d1117;
+$bg-card:        #161b22;
+$border-color:   #2a3348;
+$text-primary:   #e6edf3;
+$text-muted:     #7d8590;
+$accent:         #ff2d78;
+$danger:         #f85149;
+$font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+.interview-plans-page {
+    width: 100%;
+    min-height: 100vh;
+    background-color: $bg-page;
+    color: $text-primary;
+    font-family: $font-stack;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.5rem;
+    gap: 1.5rem;
+
+    &__header {
+        width: 100%;
+        max-width: 900px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        p {
+            color: $text-muted;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+    }
+
+    &__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: $text-muted;
+        text-decoration: none;
+        font-size: 0.85rem;
+        width: fit-content;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+
+    &__error {
+        width: 100%;
+        max-width: 900px;
+        margin: 0;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: rgba($danger, 0.12);
+        border: 1px solid rgba($danger, 0.35);
+        color: lighten($danger, 12%);
+        font-size: 0.9rem;
+    }
+
+    &__empty {
+        width: 100%;
+        max-width: 900px;
+        padding: 2.5rem;
+        text-align: center;
+        background: $bg-card;
+        border: 1px solid $border-color;
+        border-radius: 0.75rem;
+
+        p {
+            color: $text-muted;
+            margin: 0 0 1.25rem;
+        }
+    }
+
+    &__cta {
+        display: inline-block;
+        padding: 0.65rem 1.25rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(135deg, $accent, lighten($accent, 8%));
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.9;
+        }
+    }
+}
+
+.plans-list {
+    width: 100%;
+    max-width: 900px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.plan-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: $bg-card;
+    border: 1px solid $border-color;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+
+    &:hover {
+        border-color: lighten($border-color, 8%);
+        background-color: lighten($bg-card, 2%);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $accent;
+        outline-offset: 2px;
+    }
+
+    &__content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__meta {
+        margin: 0;
+        font-size: 0.8rem;
+        color: $text-muted;
+    }
+
+    &__score {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+
+        &.score--high { color: #3fb950; }
+        &.score--mid { color: #d29922; }
+        &.score--low { color: $accent; }
+    }
+
+    &__delete {
+        flex-shrink: 0;
+        padding: 0.45rem 0.85rem;
+        border-radius: 0.4rem;
+        border: 1px solid rgba($danger, 0.45);
+        background: transparent;
+        color: $danger;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+
+        &:hover:not(:disabled) {
+            background: rgba($danger, 0.12);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+}
